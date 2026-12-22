@@ -1,0 +1,259 @@
+{
+ "elk_bundled_js_sha256": "20dd2114d683ce758b3ce19bcc56e28a504a617b0d280f760407c37314631d0e",
+ "input": {
+  "noId": {
+   "id": "root",
+   "children": [
+    {
+     "width": 10,
+     "height": 10
+    }
+   ],
+   "$H": 13
+  },
+  "rootNoId": {
+   "children": [
+    {
+     "id": "a",
+     "width": 10,
+     "height": 10
+    }
+   ]
+  },
+  "badRef": {
+   "id": "root",
+   "children": [
+    {
+     "id": "a",
+     "width": 10,
+     "height": 10,
+     "$H": 18
+    }
+   ],
+   "edges": [
+    {
+     "id": "e",
+     "sources": [
+      "a"
+     ],
+     "targets": [
+      "b"
+     ]
+    }
+   ],
+   "$H": 16
+  },
+  "noTarget": {
+   "id": "root",
+   "children": [
+    {
+     "id": "a",
+     "width": 10,
+     "height": 10,
+     "$H": 25
+    }
+   ],
+   "edges": [
+    {
+     "id": "e",
+     "sources": [
+      "a"
+     ],
+     "targets": []
+    }
+   ],
+   "$H": 23
+  },
+  "edgeNoId": {
+   "id": "root",
+   "children": [
+    {
+     "id": "a",
+     "$H": 30
+    },
+    {
+     "id": "b",
+     "$H": 32
+    }
+   ],
+   "edges": [
+    {
+     "sources": [
+      "a"
+     ],
+     "targets": [
+      "b"
+     ]
+    }
+   ],
+   "$H": 28
+  },
+  "hyper": {
+   "id": "root",
+   "children": [
+    {
+     "id": "a",
+     "$H": 36
+    },
+    {
+     "id": "b",
+     "$H": 38
+    },
+    {
+     "id": "c",
+     "$H": 40
+    }
+   ],
+   "edges": [
+    {
+     "id": "e",
+     "sources": [
+      "a"
+     ],
+     "targets": [
+      "b",
+      "c"
+     ]
+    }
+   ],
+   "$H": 34
+  },
+  "floatId": {
+   "id": "root",
+   "children": [
+    {
+     "id": 1.5
+    }
+   ],
+   "$H": 313
+  },
+  "objectRef": {
+   "id": "root",
+   "children": [
+    {
+     "id": "a",
+     "$H": 317
+    }
+   ],
+   "edges": [
+    {
+     "id": "e",
+     "sources": [
+      {
+       "x": 1
+      }
+     ],
+     "targets": [
+      "a"
+     ]
+    }
+   ],
+   "$H": 315
+  },
+  "badAlgo": {
+   "id": "r",
+   "layoutOptions": {
+    "elk.algorithm": "nonexistent"
+   },
+   "children": [
+    {
+     "id": "a",
+     "width": 10,
+     "height": 20,
+     "$H": 322
+    }
+   ],
+   "$H": 320
+  },
+  "badAlgoChild": {
+   "id": "r",
+   "layoutOptions": {
+    "elk.algorithm": "nonexistent"
+   },
+   "children": [
+    {
+     "id": "a",
+     "labels": [
+      {
+       "text": "A"
+      }
+     ],
+     "$H": 326
+    }
+   ],
+   "$H": 324
+  },
+  "emptyRoot": {
+   "id": "r",
+   "$H": 330,
+   "x": 0,
+   "y": 0,
+   "width": 0,
+   "height": 0
+  },
+  "emptyRootWithSize": {
+   "id": "r",
+   "x": 5,
+   "width": 30,
+   "height": 40,
+   "layoutOptions": {
+    "elk.padding": "[top=1]"
+   },
+   "$H": 332,
+   "y": 0
+  }
+ },
+ "output": {
+  "noId": {
+   "error": "org.eclipse.elk.graph.json.JsonImportException: Every element must have an id."
+  },
+  "rootNoId": {
+   "error": "org.eclipse.elk.graph.json.JsonImportException: Every element must have an id."
+  },
+  "badRef": {
+   "error": "org.eclipse.elk.graph.json.JsonImportException: Referenced shape does not exist: b"
+  },
+  "noTarget": {
+   "error": "org.eclipse.elk.graph.json.JsonImportException: An edge must have at least one source and one target (edge id: 'e')."
+  },
+  "edgeNoId": {
+   "error": "org.eclipse.elk.graph.json.JsonImportException: Every element must have an id."
+  },
+  "hyper": {
+   "error": "java.lang.IllegalArgumentException: Passed edge is not 'simple'."
+  },
+  "floatId": {
+   "error": "org.eclipse.elk.graph.json.JsonImportException: Id must be a string or an integer: '1.5'."
+  },
+  "objectRef": {
+   "error": "org.eclipse.elk.graph.json.JsonImportException: Id must be a string or an integer: '{\"x\":1}'."
+  },
+  "badAlgo": {
+   "error": "org.eclipse.elk.core.UnsupportedConfigurationException: Layout algorithm 'nonexistent' not found for Root Node r"
+  },
+  "badAlgoChild": {
+   "error": "org.eclipse.elk.core.UnsupportedConfigurationException: Layout algorithm 'nonexistent' not found for Root Node r"
+  },
+  "emptyRoot": {
+   "ok": {
+    "id": "r",
+    "x": 0,
+    "y": 0,
+    "width": 0,
+    "height": 0
+   }
+  },
+  "emptyRootWithSize": {
+   "ok": {
+    "id": "r",
+    "x": 5,
+    "width": 30,
+    "height": 40,
+    "layoutOptions": {
+     "elk.padding": "[top=1]"
+    },
+    "y": 0
+   }
+  }
+ }
+}

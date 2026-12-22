@@ -1,0 +1,153 @@
+[
+ {
+  "input": {
+   "id": "r",
+   "children": [
+    {
+     "id": "a",
+     "width": 10,
+     "height": 10,
+     "labels": [
+      {
+       "text": "x"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "width": 10,
+     "height": 10
+    },
+    {
+     "id": "c"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e1",
+     "sources": [
+      "a"
+     ],
+     "targets": [
+      "b"
+     ],
+     "labels": [
+      {
+       "text": "l1",
+       "width": 3,
+       "height": 2
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "sources": [
+      "b"
+     ],
+     "targets": [
+      "c"
+     ]
+    }
+   ]
+  },
+  "hashes": {
+   "": 354,
+   "/children/0": 356,
+   "/children/1": 359,
+   "/children/2": 361
+  }
+ },
+ {
+  "input": {
+   "id": "protocol:root",
+   "layoutOptions": {
+    "elk.direction": "DOWN",
+    "elk.partitioning.activate": "true"
+   },
+   "children": [
+    {
+     "id": "P0",
+     "width": 184,
+     "height": 72,
+     "labels": [
+      {
+       "text": "P0"
+      },
+      {
+       "text": ""
+      }
+     ],
+     "layoutOptions": {
+      "elk.partitioning.partition": "1"
+     }
+    },
+    {
+     "id": "P1",
+     "width": 184,
+     "height": 56,
+     "layoutOptions": {
+      "elk.partitioning.partition": "0"
+     }
+    },
+    {
+     "id": "P2",
+     "width": 100,
+     "height": 56
+    }
+   ],
+   "edges": [
+    {
+     "id": "m0",
+     "sources": [
+      "P1"
+     ],
+     "targets": [
+      "P0"
+     ],
+     "labels": [
+      {
+       "id": "label:m0",
+       "text": "a",
+       "width": 20,
+       "height": 10
+      },
+      {
+       "text": "b"
+      }
+     ]
+    },
+    {
+     "id": "m1",
+     "sources": [
+      "P0"
+     ],
+     "targets": [
+      "P0"
+     ]
+    },
+    {
+     "id": "m2",
+     "sources": [
+      "P2"
+     ],
+     "targets": [
+      "P1"
+     ],
+     "labels": [
+      {
+       "text": "c",
+       "width": 5,
+       "height": 5
+      }
+     ]
+    }
+   ]
+  },
+  "hashes": {
+   "": 451,
+   "/children/0": 453,
+   "/children/1": 457,
+   "/children/2": 459
+  }
+ }
+]

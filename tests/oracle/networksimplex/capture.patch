@@ -1,0 +1,37 @@
+--- a/org/eclipse/elk/alg/common/networksimplex/NGraph.java
++++ b/org/eclipse/elk/alg/common/networksimplex/NGraph.java
+@@ -79,6 +79,13 @@
+      * and connects each of them to a new artificial root node. 
+      */
+     public final NNode makeConnected() {
++        NsCapture.beforeMakeConnected(this);
++        NNode capturedRoot = makeConnectedUncaptured();
++        NsCapture.afterMakeConnected(this, capturedRoot);
++        return capturedRoot;
++    }
++
++    private NNode makeConnectedUncaptured() {
+         int id = 0;
+         for (NNode n : nodes) {
+             n.internalId = id++;
+--- a/org/eclipse/elk/alg/common/networksimplex/NetworkSimplex.java
++++ b/org/eclipse/elk/alg/common/networksimplex/NetworkSimplex.java
+@@ -268,8 +268,10 @@
+      */
+     public void execute(final IElkProgressMonitor monitor) {
+         monitor.begin("Network simplex", 1);
++        NsCapture.beforeExecute(graph, iterationLimit, balance, previousLayeringNodeCounts);
+ 
+         if (graph.nodes.size() < 1) {
++            NsCapture.afterExecute(graph);
+             monitor.done();
+             return;
+         }
+@@ -314,6 +316,7 @@
+         
+         // release the created resources
+         dispose();
++        NsCapture.afterExecute(graph);
+         monitor.done();
+     }
+     

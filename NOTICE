@@ -1,0 +1,88 @@
+kegla-elk
+==========
+
+This crate contains a Rust translation, by the Kegla authors, of parts of the Eclipse Layout
+Kernel, and a Rust translation of parts of the GWT Java runtime emulation that the Eclipse
+Layout Kernel's JavaScript build (elkjs) runs on. The translation is modified from the
+originals; each translated file says from which files it was translated and what was changed.
+
+
+Eclipse Layout Kernel
+---------------------
+
+Project home:    https://projects.eclipse.org/projects/modeling.elk
+Source code:     https://github.com/eclipse-elk/elk
+Version ported:  tag v0.11.0 (commit 54123e884b1ae743b453260f713b20c9bf5787f2), as compiled into
+                 elkjs 0.11.1 (https://github.com/kieler/elkjs, npm package elkjs@0.11.1); also
+                 elkjs 0.11.1's own src/java/org/eclipse/elk/js/ElkJs.java (src/js/elk_js.rs),
+                 under the same licence
+
+Copyright (c) 2010-2025 Kiel University and others; individual files also name TypeFox GmbH
+and others, and Christoph Daniel Schulze and others. All content is the property of the
+respective authors or their employers; the source code repository logs list the authorship.
+
+This program and the accompanying materials are made available under the terms of the Eclipse
+Public License 2.0, which is in the file LICENSE and available at
+http://www.eclipse.org/legal/epl-2.0.
+
+SPDX-License-Identifier: EPL-2.0
+
+No Secondary License (Exhibit A of the Eclipse Public License 2.0) is designated for this
+content.
+
+The Source Code of the files translated from the Eclipse Layout Kernel is available under the
+Eclipse Public License 2.0, as this crate's source, at https://github.com/pliffdax/kegla-elk:
+the tag of each Kegla release that contains them (for example v1.4.0) holds exactly the
+version in that release.
+
+Eclipse Layout Kernel is a trademark of the Eclipse Foundation. This crate is not the Eclipse
+Layout Kernel and is not endorsed by the Eclipse Foundation.
+
+
+GWT
+---
+
+Project home:    https://www.gwtproject.org
+Source code:     https://github.com/gwtproject/gwt
+Version used:    2.11.0 (the version elkjs 0.11.1 is compiled with), files under
+                 user/super/com/google/gwt/emul/java/util, user/super/com/google/gwt/emul/java/lang
+                 and user/super/com/google/gwt/emul/javaemul/internal
+
+Copyright 2007-2014 Google Inc.
+
+Licensed under the Apache License, Version 2.0, which is in the file LICENSE-APACHE and
+available at http://www.apache.org/licenses/LICENSE-2.0. The files of this crate derived from
+GWT (src/java/util/hash_map.rs, linked_hash_map.rs, random.rs, sort.rs; src/java/lang/math.rs,
+double.rs, object.rs) carry the Apache License header and a notice of the changes made.
+
+GWT's java.util.Random is in turn derived from Apache Harmony:
+
+  Apache Harmony
+  Copyright The Apache Software Foundation.
+
+  This product includes software developed at
+  The Apache Software Foundation (http://www.apache.org/).
+
+
+Guava
+-----
+
+Project home:    https://github.com/google/guava
+Version used:    31.1, as guava-gwt compiles it into elkjs 0.11.1:
+                 com.google.common.math.DoubleMath.fuzzyEquals
+
+Copyright (C) 2011 The Guava Authors
+
+Licensed under the Apache License, Version 2.0, which is in the file LICENSE-APACHE and
+available at http://www.apache.org/licenses/LICENSE-2.0. The function fuzzy_equals in
+src/java/lang/math.rs is translated from it, as that file's header says.
+
+Kegla's own files
+------------------
+
+The other files of this crate (src/lib.rs, src/error.rs, the mod.rs files that only list a
+package's modules, src/java/lang/mod.rs, src/java/util/mod.rs, src/java/util/enum_set.rs,
+src/trace/, tests/) were written for Kegla and are made available under the Eclipse Public
+License 2.0,
+so that the crate's source is published under one licence plus Apache-2.0 for the
+GWT-derived files.

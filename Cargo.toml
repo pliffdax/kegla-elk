@@ -1,0 +1,18 @@
+[package]
+name = "kegla-elk"
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.92"
+publish = false
+license = "EPL-2.0 AND Apache-2.0"
+description = "A Rust translation of the part of Eclipse Layout Kernel's layered algorithm (ELK 0.11.0, as elkjs 0.11.1 runs it) that FlowCraft uses"
+
+[lib]
+name = "kegla_elk"
+path = "src/lib.rs"
+
+[dev-dependencies]
+# Reading the reference corpus in crates/kegla-flow/tests/golden/elk; versions as elsewhere in the workspace.
+sha2 = "=0.10.9"
+tar = "=0.4.46"
+zstd = { version = "=0.13.3", default-features = false }
